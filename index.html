@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhiem Ngo Quang · Business and Data Analyst</title>
+  <meta name="description" content="Business and data analyst in Ho Chi Minh City. I turn customer needs into specifications and user stories, and messy data into something a team can use. Try it on this page.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nhiem Ngo Quang · Business and Data Analyst">
+  <meta property="og:description" content="I turn customer needs into specifications and user stories, and messy data into something a team can use. Try it on this page.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ff5b2e' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --surface: #0c0c0c;
+      --surface-2: #121212;
+      --line: #222;
+      --line-2: #3a3a3a;
+      --text: #f0eee9;
+      --text-2: #b5b2ab;
+      --muted: #87847d;
+      --accent: #ff5b2e;
+      --accent-soft: rgba(255, 91, 46, .1);
+      --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+      --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      --wrap: 1180px;
+      --gutter: clamp(20px, 5vw, 56px);
+      --nav-h: 60px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text-2);
+      font-family: var(--sans); font-size: 1.0625rem; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: var(--accent); color: #000; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+    .label {
+      font-family: var(--mono); font-size: .75rem; font-weight: 500;
+      letter-spacing: .09em; text-transform: uppercase; color: var(--muted);
+    }
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--accent); color: #000; padding: 10px 14px; font-weight: 600; text-decoration: none; }
+    .skip:focus { top: 12px; }
+
+    /* Scroll progress */
+    .progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 150; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky; top: 0; z-index: 100; background: rgba(0, 0, 0, .78);
+      -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .brand::before { content: ''; width: 12px; height: 12px; border: 3px solid var(--accent); border-radius: 50%; flex: none; transition: transform .3s; }
+    .brand:hover::before { transform: scale(1.35); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .15s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a.nav-cta { color: var(--text); border: 1px solid var(--line-2); padding: 7px 12px; border-radius: 4px; }
+    .nav-links a.nav-cta:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-toggle { display: none; background: none; border: 1px solid var(--line-2); border-radius: 4px; font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; color: var(--text); }
+
+    /* ── Hero ── */
+    .hero { position: relative; padding: clamp(40px, 8vh, 88px) 0 clamp(48px, 7vw, 88px); overflow: hidden; }
+    .field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero .wrap { position: relative; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-bottom: clamp(22px, 3.4vw, 36px); }
+    .status { display: inline-flex; align-items: center; gap: 10px; color: var(--text); }
+    .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(255, 91, 46, .6); animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { 70%, 100% { box-shadow: 0 0 0 9px rgba(255, 91, 46, 0); } }
+    .hero h1 {
+      font-family: var(--display); font-weight: 700; color: var(--text); max-width: 13em;
+      font-size: clamp(2.9rem, 8vw, 6.75rem); line-height: .98; letter-spacing: -.03em;
+      font-variation-settings: 'opsz' 96; text-wrap: balance;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-lead { margin-top: clamp(16px, 2.2vw, 24px); max-width: 30em; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.55; color: var(--text-2); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: clamp(24px, 3.4vw, 34px); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 4px; border: 1px solid transparent; cursor: pointer;
+      font-family: var(--sans); font-size: .9375rem; font-weight: 600; text-decoration: none; background: none;
+      transition: background .15s, color .15s, border-color .15s, transform .15s;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { background: #ff7a55; }
+    .btn-ghost { border-color: var(--line-2); color: var(--text); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .btn:disabled { opacity: .45; cursor: default; }
+
+    .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: clamp(28px, 4vw, 44px); max-width: 44rem; border-top: 1px solid var(--line-2); }
+    .proof > div { padding: 14px 18px 0 0; }
+    .proof > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+    .proof dd { margin-top: 4px; color: var(--text); font-size: .9688rem; line-height: 1.4; }
+    .proof b { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--accent); letter-spacing: -.02em; }
+
+    /* ── Highlights ── */
+    .band { border-top: 1px solid var(--line); padding: clamp(28px, 4vw, 48px) 0; }
+    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .tile { border: 1px solid var(--line); border-radius: 12px; padding: 22px 20px 20px; background: var(--surface); transition: border-color .2s, transform .2s, opacity .6s ease; }
+    .tile:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .big { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 4.2vw, 3.5rem); line-height: 1; letter-spacing: -.03em; color: var(--text); font-variant-numeric: tabular-nums; }
+    .big small { font-size: .36em; color: var(--accent); letter-spacing: 0; margin-left: .35em; font-weight: 600; }
+    .big::after { content: ''; display: block; width: 28px; height: 3px; background: var(--accent); margin-top: 14px; transition: width .3s; }
+    .tile:hover .big::after { width: 56px; }
+    .cap { margin-top: 12px; font-size: .9375rem; line-height: 1.45; color: var(--text-2); }
+
+    /* ── Spotlight panels ── */
+    .spot { position: relative; --mx: 50%; --my: 0%; }
+    .spot::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 91, 46, .09), transparent 70%);
+    }
+    @media (hover: hover) { .spot:hover::after { opacity: 1; } }
+
+    /* ── Translator ── */
+    .translator { margin-top: clamp(40px, 6vw, 72px); background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
+    .tr-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 14px clamp(16px, 3vw, 28px); border-bottom: 1px solid var(--line); }
+    .tr-head .label:first-child { color: var(--text); }
+    .tr-grid { display: grid; grid-template-columns: minmax(0, 5fr) auto minmax(0, 7fr); }
+    .tr-in, .tr-out { padding: clamp(18px, 3vw, 32px); }
+    .tr-in { display: flex; flex-direction: column; gap: 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: var(--mono); font-size: .78rem; letter-spacing: .03em; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+      background: none; border: 1px solid var(--line-2); color: var(--text-2); transition: border-color .15s, color .15s, background .15s;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 500; }
+    .say { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; color: var(--text); min-height: 2.3em; }
+    .say::before { content: '\201C'; color: var(--accent); }
+    .say::after { content: '\201D'; color: var(--accent); }
+    .tr-arrow { display: flex; align-items: center; padding: 0 4px; color: var(--accent); }
+    .tr-arrow svg { width: 34px; height: 34px; }
+    .tr-out { border-left: 1px solid var(--line); background: var(--surface-2); display: flex; flex-direction: column; gap: 16px; min-height: 22rem; }
+    .tr-out .label { display: block; margin-bottom: 4px; }
+    .tr-ask { color: var(--text); font-size: 1.0625rem; min-height: 3.2em; }
+    .story { border: 1px solid var(--line-2); border-radius: 8px; padding: 6px 16px; background: var(--bg); }
+    .story > div { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 12px; padding: 9px 0; align-items: baseline; }
+    .story > div + div { border-top: 1px solid var(--line); }
+    .story .label { margin: 0; color: var(--accent); }
+    .story span.t { color: var(--text); min-height: 1.65em; }
+    .ac li { position: relative; padding: 4px 0 4px 26px; font-size: .9688rem; opacity: 0; transform: translateY(6px); }
+    .ac li.in { opacity: 1; transform: none; transition: opacity .4s, transform .4s; }
+    .ac li::before { content: ''; position: absolute; left: 2px; top: .75em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translateY(-3px); }
+    .tr-note { padding: 12px clamp(16px, 3vw, 28px); border-top: 1px solid var(--line); font-size: .8438rem; color: var(--muted); }
+
+    /* ── Sections ── */
+    .section { border-top: 1px solid var(--line); padding: clamp(44px, 6vw, 80px) 0; }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 32px clamp(32px, 5vw, 72px); align-items: start; }
+    .section-head { position: sticky; top: calc(var(--nav-h) + 28px); }
+    .section-head h2 { margin-top: 10px; font-family: var(--display); font-weight: 600; color: var(--text); font-size: clamp(1.9rem, 3.2vw, 2.625rem); line-height: 1.05; letter-spacing: -.025em; }
+    .section-head p { margin-top: 14px; font-size: .9688rem; line-height: 1.55; max-width: 18em; }
+
+    /* ── Process ── */
+    .steps { display: flex; flex-wrap: wrap; gap: 8px; }
+    .steps .chip b { font-weight: 500; opacity: .6; margin-right: 6px; }
+    .diagram { margin-top: 28px; border: 1px solid var(--line); border-radius: 10px; padding: 26px 22px 18px; background: var(--surface); }
+    .diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .bp-task { fill: var(--bg); stroke: var(--line-2); stroke-width: 1.25; transition: stroke .2s, fill .2s; }
+    .bp-flow { fill: none; stroke: #6d6a64; stroke-width: 1.25; }
+    .bp-arrow { fill: #6d6a64; }
+    .bp-event { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+    .bp-event.end { stroke-width: 3.5; }
+    .bp-gate { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; transition: fill .2s; }
+    .bp-x { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+    .bp-title { font-family: var(--sans); font-size: 14.5px; font-weight: 500; fill: var(--text); }
+    .bp-sub { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+    .bp-note { font-family: var(--mono); font-size: 11.5px; fill: var(--text-2); }
+    .bp-token { fill: var(--accent); filter: drop-shadow(0 0 6px rgba(255, 91, 46, .8)); }
+    .node { cursor: pointer; outline: none; }
+    .node:hover .bp-task, .node.on .bp-task { stroke: var(--accent); fill: #150a07; }
+    .node:hover .bp-gate, .node.on .bp-gate { fill: #150a07; }
+    .node:focus-visible .bp-task { stroke: var(--accent); stroke-width: 2.5; }
+    .node:focus-visible .bp-gate { stroke-width: 3; fill: #150a07; }
+    .run { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 4px 0; margin-top: 18px; }
+    .run .btn { padding: 9px 14px; font-size: .875rem; }
+    .run-note { margin-left: auto; color: var(--text-2); text-transform: none; letter-spacing: .02em; }
+    .step-panel { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 40px; padding: 24px 4px 0; }
+    .step-panel h3 { margin-top: 6px; font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.15; letter-spacing: -.02em; color: var(--text); }
+    .step-panel p { margin-top: 10px; max-width: 34em; }
+    .step-meta > div + div { margin-top: 14px; }
+    .step-meta dd { color: var(--text); margin-top: 2px; line-height: 1.45; }
+    .step-panel.swap { animation: swap .35s ease; }
+    @keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    /* ── Profile ── */
+    .profile { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px clamp(32px, 4vw, 56px); }
+    .profile-text p + p { margin-top: 1em; }
+    .profile-text p:first-child { color: var(--text); font-size: 1.1875rem; line-height: 1.55; }
+    .facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
+    .facts > div:last-child { border-bottom: 1px solid var(--line); }
+    .facts dt { padding-top: 3px; }
+    .facts dd { color: var(--text); font-size: .9688rem; line-height: 1.5; }
+
+    /* ── Ask ── */
+    .ask { background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; padding: clamp(18px, 3vw, 30px); }
+    .ask .chips { margin-bottom: 22px; }
+    .thread { min-height: 8rem; display: flex; flex-direction: column; gap: 12px; }
+    .bubble { max-width: 38em; padding: 12px 16px; border-radius: 12px; line-height: 1.55; }
+    .bubble.q { align-self: flex-end; background: var(--accent); color: #000; font-weight: 500; border-bottom-right-radius: 3px; }
+    .bubble.a { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line-2); color: var(--text); border-bottom-left-radius: 3px; }
+    .bubble.a.empty { color: var(--muted); }
+    .typing::after { content: ''; display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ── Experience flow ── */
+    .flow { position: relative; padding-left: 40px; }
+    .flow::before { content: ''; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 1px; background: var(--line-2); }
+    .flow > * { position: relative; }
+    .flow > *::before { content: ''; position: absolute; left: -40px; top: 5px; width: 17px; height: 17px; background: var(--bg); }
+    .flow-next { padding-bottom: 40px; color: var(--text); font-weight: 500; }
+    .flow-next::before { border: 1.5px solid var(--accent); transform: rotate(45deg) scale(.82); }
+    .role { padding-bottom: 48px; }
+    .role::before { border: 1.5px solid var(--line-2); border-radius: 4px; }
+    .role.current::before { border-color: var(--accent); }
+    .flow-start { color: var(--muted); font-size: .9375rem; }
+    .flow-start::before { border: 1.5px solid var(--accent); border-radius: 50%; }
+    .flow .label { display: block; margin-bottom: 6px; }
+    .role h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.875rem); line-height: 1.15; letter-spacing: -.02em; color: var(--text); }
+    .role-org { margin-top: 4px; color: var(--text-2); }
+    .award { margin-top: 20px; padding: 14px 18px; background: var(--accent-soft); border-left: 2px solid var(--accent); color: var(--text); line-height: 1.5; }
+    .award .label { color: var(--accent); margin-bottom: 4px; }
+    .award + .award { margin-top: 10px; }
+    .award q { quotes: '\201C' '\201D'; }
+    .bullets { margin-top: 20px; max-width: 44em; }
+    .bullets li { position: relative; padding-left: 26px; }
+    .bullets li + li { margin-top: 9px; }
+    .bullets li::before { content: ''; position: absolute; left: 0; top: .82em; width: 12px; height: 1px; background: var(--muted); }
+            .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+    .tags li { font-family: var(--mono); font-size: .75rem; color: var(--text-2); border: 1px solid var(--line); border-radius: 3px; padding: 3px 8px; background: var(--surface); transition: border-color .15s, color .15s; }
+    .tags li:hover { border-color: var(--accent); color: var(--text); }
+    .fineprint { margin-top: 16px; font-size: .8438rem; color: var(--muted); }
+
+    /* ── Toolkit ── */
+    .toolkit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(32px, 4vw, 56px); }
+    .toolkit h3 { line-height: 1.65; }
+    .toolkit ul { margin-top: 12px; }
+    .toolkit li { padding: 11px 0; border-top: 1px solid var(--line); color: var(--text); line-height: 1.45; transition: padding-left .2s, color .2s, border-color .2s; }
+    .toolkit li:hover { padding-left: 10px; border-top-color: var(--accent); }
+    .toolkit li:last-child { border-bottom: 1px solid var(--line); }
+    .toolkit li small { display: block; font-size: .8438rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Projects ── */
+    .projects { display: grid; gap: 16px; }
+    .project { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 8px 28px; padding: clamp(20px, 3vw, 30px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: border-color .2s; }
+    .project:hover { border-color: var(--line-2); }
+    .project-meta { padding-top: 7px; }
+    .project-meta .label { display: block; }
+    .project-meta .label + .label { margin-top: 4px; color: var(--accent); }
+    .project h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.5625rem); line-height: 1.2; letter-spacing: -.015em; color: var(--text); }
+    .project p { margin-top: 10px; max-width: 42em; }
+    .text-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color .15s; }
+    .text-link:hover { color: var(--accent); }
+    .project .text-link { display: inline-block; margin-top: 14px; font-size: .9375rem; font-weight: 500; }
+
+    .project.featured { grid-template-columns: minmax(0, 1fr); border-color: var(--accent); background: linear-gradient(180deg, #120805, var(--surface) 38%); }
+    .badge { display: inline-block; font-family: var(--mono); font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: #000; background: var(--accent); padding: 3px 9px; border-radius: 999px; margin-bottom: 12px; font-weight: 500; }
+    .project.featured h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project.mini { grid-template-columns: minmax(0, 1fr); }
+    .project.mini p { margin-top: 8px; }
+    .pull { margin: 18px 0 0; padding: 16px 20px; border-left: 3px solid var(--accent); background: var(--accent-soft); font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 1.8vw, 1.4rem); line-height: 1.3; letter-spacing: -.01em; color: var(--text); }
+    .pull cite { display: block; margin-top: 8px; font-family: var(--mono); font-style: normal; font-size: .72rem; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+    .about-line { color: var(--text); font-size: 1.1875rem; line-height: 1.5; }
+    .kit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
+    .kit .tags { margin-top: 10px; }
+    .kit .tags li { font-size: .8125rem; padding: 5px 10px; }
+
+    /* Mini planner */
+    .gantt { margin-top: 22px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); overflow: hidden; }
+    .g-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .g-head .label:first-child { color: var(--text); }
+    .g-body { padding: 8px 14px 12px; }
+    .g-row { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr); align-items: center; gap: 12px; height: 34px; }
+    .g-name { font-size: .8438rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-track {
+      position: relative; height: 100%; touch-action: pan-y;
+      background: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 28 - 1px), var(--line) calc(100% / 28 - 1px), var(--line) calc(100% / 28));
+    }
+    .g-bar {
+      position: absolute; top: 6px; bottom: 6px; border-radius: 5px; background: var(--accent); color: #000; cursor: grab; touch-action: none;
+      font-family: var(--mono); font-size: .6875rem; font-weight: 500; display: flex; align-items: center; padding: 0 5px; white-space: nowrap; overflow: hidden;
+      transition: left .22s cubic-bezier(.2, .8, .2, 1), background .15s; user-select: none;
+    }
+    .g-bar.drag { cursor: grabbing; transition: none; background: #ff7a55; }
+    .g-bar.pushed { background: #c2461f; color: #fff; }
+    .g-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .g-foot .btn { padding: 6px 12px; font-size: .8125rem; }
+    .g-out { margin-left: auto; color: var(--text); }
+    .g-hint { padding: 0 14px 12px; font-size: .8438rem; color: var(--muted); }
+
+    /* ── Competitions / Education ── */
+    .wins > div, .edu > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--line); align-items: baseline; transition: padding-left .2s, border-color .2s; }
+    .wins > div:first-child, .edu > div:first-child { padding-top: 0; border-top: 0; }
+    .wins > div:hover { padding-left: 10px; }
+    .wins dt, .edu dt { color: var(--text); font-weight: 500; font-size: 1.0938rem; line-height: 1.4; }
+    .wins dt small, .edu dt small { display: block; font-weight: 400; font-size: .9375rem; color: var(--text-2); margin-top: 2px; }
+    .wins dt b { color: var(--accent); font-weight: 600; }
+    .wins dd, .edu dd { white-space: nowrap; }
+
+    /* ── Contact ── */
+    .contact { padding-bottom: clamp(56px, 8vw, 96px); }
+    .contact h2 { margin-top: 14px; max-width: 16em; font-family: var(--display); font-weight: 600; color: var(--text); font-size: clamp(2.1rem, 5.4vw, 4.25rem); line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+    .contact-lead { margin-top: 18px; max-width: 34em; font-size: 1.125rem; }
+    .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: clamp(26px, 4vw, 40px); }
+    .contact-mail { font-family: var(--display); font-weight: 500; font-size: clamp(1.15rem, 3.6vw, 2.5rem); letter-spacing: -.02em; line-height: 1.2; color: var(--accent); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 4px; overflow-wrap: anywhere; transition: color .15s; }
+    .contact-mail:hover { color: var(--text); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: clamp(32px, 4vw, 48px); }
+    .contact-links a { text-decoration: none; color: var(--text); }
+    .contact-links a:hover { color: var(--accent); }
+    .contact-links .label { display: block; margin-bottom: 2px; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; z-index: 300; background: var(--text); color: #000; padding: 10px 16px; border-radius: 6px; font-weight: 500; font-size: .9375rem; transition: opacity .25s, transform .25s; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .footer { border-top: 1px solid var(--line); padding: 24px 0 32px; }
+    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--text); }
+
+    /* ── Reveal ── */
+    .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .section-grid { grid-template-columns: minmax(0, 1fr); }
+      .section-head { position: static; }
+      .section-head p { max-width: 34em; }
+      .profile { grid-template-columns: minmax(0, 1fr); }
+      .tiles { gap: 10px; }
+      .big { font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
+      .tile { padding: 18px 16px 16px; }
+      .tr-grid { grid-template-columns: minmax(0, 1fr); }
+      .tr-arrow { padding: 0; margin: -4px 0 -4px clamp(18px, 3vw, 32px); transform: rotate(90deg); width: 34px; height: 34px; }
+      .tr-out { border-left: 0; border-top: 1px solid var(--line); min-height: 0; }
+      .step-panel { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav-toggle { display: inline-block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: var(--nav-h); flex-direction: column; align-items: stretch; gap: 0; background: #000; border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 20px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 0; font-size: .875rem; border-bottom: 1px solid var(--line); }
+      .nav-links a.nav-cta { margin-top: 16px; text-align: center; border: 1px solid var(--line-2); }
+      .diagram { display: none; }
+      .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .minis, .kit { grid-template-columns: minmax(0, 1fr); }
+      .proof { grid-template-columns: minmax(0, 1fr); }
+      .proof > div, .proof > div + div { padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .run { margin-top: 20px; padding-left: 0; }
+      .run-note { margin-left: 0; flex-basis: 100%; }
+      .toolkit { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .project { grid-template-columns: minmax(0, 1fr); }
+      .project-meta { display: flex; gap: 14px; padding-top: 0; }
+      .project-meta .label + .label { margin-top: 0; }
+      .edu > div, .wins > div { grid-template-columns: minmax(0, 1fr); }
+      .flow { padding-left: 32px; }
+      .flow > *::before { left: -32px; }
+      .g-row { grid-template-columns: 5.4rem minmax(0, 1fr); gap: 8px; }
+      .g-bar { font-size: .625rem; padding: 0 3px; justify-content: center; }
+      .story > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .status::before { animation: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .ac li { opacity: 1; transform: none; }
+      .g-bar { transition: none; }
+    }
+    @media print {
+      :root { --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --line: #d4d4d4; --line-2: #aaa; --text: #111; --text-2: #333; --muted: #555; --accent: #b8381a; --accent-soft: #fbe9e3; }
+      body { background: #fff; }
+      .nav, .nav-toggle, .field, .progress, .toast { display: none; }
+      .js .reveal { opacity: 1; transform: none; }
+      .run, .g-foot .btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Nhiem Ngo Quang</a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <nav class="nav-links" id="navLinks" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#how">How I work</a>
+      <a href="#profile">About</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <canvas class="field" id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-meta">
+        <span class="label status">Open to junior business and data analyst roles</span>
+        <span class="label">Ngô Quang Nhiệm · Ho Chi Minh City</span>
+      </div>
+      <h1><span class="sr-only">Nhiem Ngo Quang. </span>Hi, I'm Nhiem.<br><em>Business and data analyst.</em></h1>
+      <p class="hero-lead">I turn customer needs into specs, and messy data into answers. Try the demo below.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#experience">See my experience</a>
+        <a class="btn btn-ghost" href="#contact">Say hello</a>
+        <a class="btn btn-ghost" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      </div>
+
+      <!-- Translator -->
+      <div class="translator spot" id="translator">
+        <div class="tr-head">
+          <span class="label">Try it: from a customer to a team</span>
+          <span class="label">Pick one</span>
+        </div>
+        <div class="tr-grid">
+          <div class="tr-in">
+            <div>
+              <span class="label">A customer says</span>
+              <div class="chips" id="trChips" role="group" aria-label="Customer requests" style="margin-top:10px">
+                <button class="chip" type="button" aria-pressed="true" data-i="0">Too slow</button>
+                <button class="chip" type="button" aria-pressed="false" data-i="1">Approvals</button>
+                <button class="chip" type="button" aria-pressed="false" data-i="2">Excel export</button>
+                <button class="chip" type="button" aria-pressed="false" data-i="3">Passwords</button>
+                <button class="chip" type="button" aria-pressed="false" data-i="4">Complaints</button>
+              </div>
+            </div>
+            <p class="sr-only" id="trStatus" role="status"></p>
+            <p class="say" id="trSay">The report is too slow.</p>
+          </div>
+          <div class="tr-arrow" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h24M20 8l9 9-9 9"/></svg>
+          </div>
+          <div class="tr-out">
+            <div>
+              <span class="label">First, I ask</span>
+              <p class="tr-ask" id="trAsk">Slow compared to what, and for whom? How long is too long?</p>
+            </div>
+            <div>
+              <span class="label">Then, I write a user story</span>
+              <div class="story">
+                <div><span class="label">As a</span><span class="t" id="trAs">team lead,</span></div>
+                <div><span class="label">I want</span><span class="t" id="trWant">the weekly progress report to open in under five seconds,</span></div>
+                <div><span class="label">So that</span><span class="t" id="trSo">I can check where we stand before Monday's meeting.</span></div>
+              </div>
+            </div>
+            <div>
+              <span class="label">And acceptance criteria for QA</span>
+              <ul class="ac" id="trAc">
+                <li class="in">Given twelve months of data, when I open the report, then it loads in five seconds or less.</li>
+                <li class="in">The same filters still work after the change.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="tr-note">These examples are made up. Real customer work from AvePoint is under NDA, so I can't show it here.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="band" id="highlights" aria-label="Highlights">
+    <div class="wrap">
+      <ul class="tiles">
+        <li class="tile spot reveal"><p class="big"><span data-to="3">3</span><small>months</small></p><p class="cap">as a Business Analyst Trainee on Singapore public-sector projects</p></li>
+        <li class="tile spot reveal"><p class="big"><span data-to="200000" data-suffix="+">200,000+</span></p><p class="cap">comments cleaned and labelled for machine-learning research</p></li>
+        <li class="tile spot reveal"><p class="big">3rd<small>prize</small></p><p class="cap">at Area 303, with an AI commerce product</p></li>
+        <li class="tile spot reveal"><p class="big">Top 20</p><p class="cap">of 100+ teams at RMIT NEON League</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="label">Experience</span>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="flow">
+        <article class="role current reveal">
+          <span class="label">Aug – Nov 2026 · Traineeship</span>
+          <h3>Business Analyst Trainee</h3>
+          <p class="role-org">AvePoint Vietnam · Ho Chi Minh City</p>
+          <blockquote class="pull">“Good learning ability, a positive attitude, effective communication, and good teamwork.”<cite>From my AvePoint evaluation</cite></blockquote>
+          <ul class="bullets">
+            <li>Gathered requirements from customers on public-sector projects for Singapore.</li>
+            <li>Wrote the specs and user stories that dev and QA built and tested from.</li>
+            <li>Drew processes in BPMN, hosted Agile sessions and tracked work in Jira.</li>
+          </ul>
+          <p class="fineprint">Client names and figures are under NDA.</p>
+        </article>
+
+        <article class="role reveal">
+          <span class="label">Nov 2025 – May 2026</span>
+          <h3>Research Assistant</h3>
+          <p class="role-org">University of Information Technology (UIT), VNU-HCM</p>
+          <ul class="bullets">
+            <li>Collected 200,000+ travel comments with Python and Selenium.</li>
+            <li>Cleaned and labelled them with NLTK, and designed the PostgreSQL tables behind them.</li>
+          </ul>
+        </article>
+
+        <p class="flow-start reveal">2024 · Started a Bachelor of Information Systems at UIT.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="label">Projects</span>
+        <h2>Things I've built</h2>
+      </div>
+      <div class="projects">
+        <article class="project featured spot reveal">
+          <div>
+            <span class="badge">Featured · Aug – Sep 2026</span>
+            <h3>Project Planner</h3>
+            <p>A planner I built to replace Microsoft Project. Gantt chart, task dependencies, and Excel import and export.</p>
+
+<div class="gantt" id="gantt">
+              <div class="g-head">
+                <span class="label">Try the idea: drag a bar</span>
+                <span class="label">A small demo, not the real tool</span>
+              </div>
+              <div class="g-body" id="gBody"></div>
+              <p class="sr-only" id="gStatus" role="status"></p>
+              <p class="g-hint">Drag a bar to the right. Tasks that depend on it follow.</p>
+              <div class="g-foot">
+                <button class="btn btn-ghost" type="button" id="gReset">Reset</button>
+                <span class="label g-out" id="gOut">Go-live: day 20</span>
+              </div>
+            </div>
+
+            <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Gantt</li><li>MS Project XML</li></ul>
+          </div>
+        </article>
+
+        <div class="minis">
+          <article class="project mini spot reveal">
+            <div>
+              <span class="label">2026 · AI commerce</span>
+              <h3>Cellaxnet</h3>
+              <p>An AI commerce product I pitched with my team, Pizza Seekers. Third Prize at Area 303.</p>
+            </div>
+          </article>
+          <article class="project mini spot reveal">
+            <div>
+              <span class="label">Mar – Apr 2026 · Data</span>
+              <h3>Vietnam census, 1989–2019</h3>
+              <p>A Python pipeline that merges four censuses into one dataset, with a dashboard and model benchmarks.</p>
+              <a class="text-link" href="https://github.com/icebearhoho/STAT3013.Q21_Group09" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section class="section" id="how">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="label">How I work</span>
+        <h2>How I work</h2>
+        <p>Click a step, or send a request through.</p>
+      </div>
+      <div class="reveal">
+        <div class="steps" id="steps" role="group" aria-label="Steps">
+          <button class="chip" type="button" aria-pressed="true" data-step="1"><b>1</b>Gather</button>
+          <button class="chip" type="button" aria-pressed="false" data-step="2"><b>2</b>Model</button>
+          <button class="chip" type="button" aria-pressed="false" data-step="3"><b>3</b>Specify</button>
+          <button class="chip" type="button" aria-pressed="false" data-step="4"><b>4</b>Check</button>
+          <button class="chip" type="button" aria-pressed="false" data-step="5"><b>5</b>Sprint</button>
+        </div>
+
+        <div class="diagram" id="diagram">
+          <svg viewBox="0 0 1122 176" role="group" aria-label="BPMN diagram of my process. Use the step buttons above to read each step.">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="bp-arrow" d="M0 0 10 5 0 10z"/></marker>
+            </defs>
+            <path id="pa" class="bp-flow" d="M29 76H75" marker-end="url(#arr)"/>
+            <path id="pb" class="bp-flow" d="M272 76H319" marker-end="url(#arr)"/>
+            <path id="pc" class="bp-flow" d="M516 76H563" marker-end="url(#arr)"/>
+            <path id="pd" class="bp-flow" d="M760 76H805" marker-end="url(#arr)"/>
+            <path id="pYes" class="bp-flow" d="M862 76H909" marker-end="url(#arr)"/>
+            <path id="pEnd" class="bp-flow" d="M1070 76H1089" marker-end="url(#arr)"/>
+            <path id="pNo" class="bp-flow" d="M834 104V160H174V109" marker-end="url(#arr)"/>
+
+            <circle class="bp-event" cx="16" cy="76" r="13"/>
+
+            <g class="node on" data-step="1" tabindex="0" role="button" aria-label="Step 1, gather requirements">
+              <rect class="bp-task" x="76" y="44" width="196" height="64" rx="10"/>
+              <text class="bp-title" x="174" y="72" text-anchor="middle">Gather requirements</text>
+              <text class="bp-sub" x="174" y="92" text-anchor="middle">with the customer</text>
+            </g>
+            <g class="node" data-step="2" tabindex="0" role="button" aria-label="Step 2, model the process">
+              <rect class="bp-task" x="320" y="44" width="196" height="64" rx="10"/>
+              <text class="bp-title" x="418" y="72" text-anchor="middle">Model the process</text>
+              <text class="bp-sub" x="418" y="92" text-anchor="middle">BPMN</text>
+            </g>
+            <g class="node" data-step="3" tabindex="0" role="button" aria-label="Step 3, write specs and stories">
+              <rect class="bp-task" x="564" y="44" width="196" height="64" rx="10"/>
+              <text class="bp-title" x="662" y="72" text-anchor="middle">Write specs and stories</text>
+              <text class="bp-sub" x="662" y="92" text-anchor="middle">FS and US for dev and QA</text>
+            </g>
+            <g class="node" data-step="4" tabindex="0" role="button" aria-label="Step 4, check it is clear enough to build">
+              <path class="bp-gate" d="M834 48 862 76 834 104 806 76z"/>
+              <path class="bp-x" d="M827 69l14 14M841 69l-14 14"/>
+            </g>
+            <text class="bp-note" x="834" y="30" text-anchor="middle">Clear enough to build?</text>
+            <text class="bp-note" x="885" y="66" text-anchor="middle">Yes</text>
+            <text class="bp-note" x="504" y="151" text-anchor="middle">No, back to the customer</text>
+            <g class="node" data-step="5" tabindex="0" role="button" aria-label="Step 5, run the sprint">
+              <rect class="bp-task" x="910" y="44" width="160" height="64" rx="10"/>
+              <text class="bp-title" x="990" y="72" text-anchor="middle">Run the sprint</text>
+              <text class="bp-sub" x="990" y="92" text-anchor="middle">Agile · Jira</text>
+            </g>
+            <circle class="bp-event end" cx="1105" cy="76" r="12"/>
+            <circle class="bp-token" id="token" cx="16" cy="76" r="5"/>
+          </svg>
+        </div>
+
+        <div class="run">
+          <span class="label">Send a request through</span>
+          <button class="btn btn-ghost" type="button" data-run="clear">It's clear</button>
+          <button class="btn btn-ghost" type="button" data-run="unclear">It needs more detail</button>
+          <span class="label run-note" id="runNote" aria-live="polite"></span>
+        </div>
+
+        <div class="step-panel" id="stepPanel" aria-live="polite">
+          <div>
+            <span class="label" id="spNum">Step 1 of 5</span>
+            <h3 id="spTitle">Gather requirements</h3>
+            <p id="spText">Ask the customer why, until the real problem is clear.</p>
+          </div>
+          <dl class="step-meta">
+            <div><dt class="label">What comes out</dt><dd id="spOut">Requirements and open questions</dd></div>
+            <div><dt class="label">Tools</dt><dd id="spTools">Customer meetings, Jira</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ABOUT + ASK -->
+  <section class="section" id="profile">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="label">About</span>
+        <h2>A bit about me</h2>
+      </div>
+      <div>
+        <div class="profile reveal">
+          <p class="about-line">I'm an analyst with a business side and a data side, and I like to check a request against what the data says.</p>
+          <dl class="facts">
+            <div><dt class="label">Based in</dt><dd>Ho Chi Minh City</dd></div>
+            <div><dt class="label">Studying</dt><dd>Information Systems, UIT (VNU-HCM)</dd></div>
+            <div><dt class="label">Languages</dt><dd>Vietnamese, English (IELTS 6.5)</dd></div>
+            <div><dt class="label">Certified</dt><dd>Google Data Analytics</dd></div>
+          </dl>
+        </div>
+
+<div class="ask spot reveal" id="ask" style="margin-top: clamp(36px, 5vw, 56px)">
+          <span class="label">Questions people ask me</span>
+          <div class="chips" id="askChips" role="group" aria-label="Questions" style="margin: 12px 0 22px">
+            <button class="chip" type="button" aria-pressed="false" data-q="0">What did you do at AvePoint?</button>
+            <button class="chip" type="button" aria-pressed="false" data-q="1">Who were the customers?</button>
+            <button class="chip" type="button" aria-pressed="false" data-q="2">Do you write code?</button>
+            <button class="chip" type="button" aria-pressed="false" data-q="3">Why data and BA together?</button>
+            <button class="chip" type="button" aria-pressed="false" data-q="4">What are you looking for?</button>
+          </div>
+          <p class="sr-only" id="askStatus" role="status"></p>
+          <div class="thread" id="thread">
+            <div class="bubble a empty">Tap a question and I'll answer it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section class="section" id="toolkit">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="label">Toolkit</span>
+        <h2>What I use</h2>
+      </div>
+      <div class="kit reveal">
+        <div><h3 class="label">Business</h3><ul class="tags"><li>Requirements</li><li>Functional specs</li><li>User stories</li><li>BPMN</li></ul></div>
+        <div><h3 class="label">Data</h3><ul class="tags"><li>SQL</li><li>Python</li><li>Pandas</li><li>Tableau</li><li>Excel</li></ul></div>
+        <div><h3 class="label">Delivery</h3><ul class="tags"><li>Agile</li><li>Jira</li><li>Project planning</li></ul></div>
+        <div><h3 class="label">Technical</h3><ul class="tags"><li>PostgreSQL</li><li>MongoDB</li><li>Node.js</li><li>Git</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITIONS -->
+  <section class="section" id="awards">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="label">Competitions</span>
+        <h2>Where I've competed</h2>
+      </div>
+      <dl class="wins reveal">
+        <div><dt><b>Third prize</b> · Area 303: The Buffalo Playground</dt><dd class="label">Sep 2026</dd></div>
+        <div><dt><b>Top 500</b> · AI Riser Vietnam</dt><dd class="label">Oct 2026</dd></div>
+        <div><dt><b>Top 20 of 100+ teams</b> · RMIT NEON League</dt><dd class="label">May 2026</dd></div>
+        <div><dt><b>Late rounds</b> · AISC'26, UIT</dt><dd class="label">Oct – Nov 2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <span class="label reveal">Contact</span>
+      <h2 class="reveal">Have a business or data analyst role open? Let's talk.</h2>
+      <div class="contact-row reveal">
+        <a class="contact-mail" href="mailto:ngoquangnhiem1712@gmail.com?subject=Hello%20Nhiem">ngoquangnhiem1712@gmail.com</a>
+        <button class="btn btn-ghost" type="button" id="copyMail">Copy email</button>
+      </div>
+      <div class="contact-links reveal">
+        <a href="https://www.linkedin.com/in/nhi%E1%BB%87m-ng%C3%B4-quang/" target="_blank" rel="noopener"><span class="label">LinkedIn</span>nhiệm-ngô-quang ↗</a>
+        <a href="https://github.com/icebearhoho" target="_blank" rel="noopener"><span class="label">GitHub</span>icebearhoho ↗</a>
+        <a href="tel:+84394115920"><span class="label">Phone</span>0394 115 920</a>
+        <a href="resume.pdf" target="_blank" rel="noopener"><span class="label">Résumé</span>Download the PDF ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="label">© 2026 Nhiem Ngo Quang</span>
+    <a class="label" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+  var timers = new WeakMap();
+
+  /* ── Typing helper (one animation per element) ── */
+  function typeInto(el, text, speed) {
+    var id = (el._ty = (el._ty || 0) + 1);
+    clearTimeout(timers.get(el));
+    if (reduce) { el.textContent = text; el.classList.remove('typing'); return Promise.resolve(); }
+    el.textContent = ''; el.classList.add('typing');
+    return new Promise(function (resolve) {
+      var i = 0;
+      (function tick() {
+        if (el._ty !== id) { return resolve(false); }
+        i = Math.min(text.length, i + 2);
+        el.textContent = text.slice(0, i);
+        if (i >= text.length) { el.classList.remove('typing'); return resolve(true); }
+        timers.set(el, setTimeout(tick, speed || 16));
+      })();
+    });
+  }
+
+  function cancelType(el) { el._ty = (el._ty || 0) + 1; clearTimeout(timers.get(el)); el.classList.remove('typing'); }
+
+  /* ── Scroll reveal ── */
+  var items = $$('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ── Scroll progress ── */
+  var bar = $('progress'), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ── Mobile menu + active section ── */
+  var toggle = $('navToggle'), links = $('navLinks');
+  function setMenu(open) {
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+  toggle.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+  links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  var navAnchors = $$('a[href^="#"]', links);
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navAnchors.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    $$('main section[id]').forEach(function (s) { spy.observe(s); });
+  }
+
+  /* ── Spotlight follows the pointer ── */
+  document.addEventListener('pointermove', function (e) {
+    var el = e.target.closest && e.target.closest('.spot');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  /* ── Hero word field ── */
+  (function () {
+    var cv = $('field'); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), hero = $('top');
+    var words = ['user story', 'FS', 'BPMN', 'Jira', 'Agile', 'SQL', 'Python', 'sprint', 'requirements', '?', '✓', 'As a user', 'UAT', 'Why?', 'acceptance criteria', 'backlog', 'pandas', 'dataset', 'dashboard', 'clean data'];
+    var P = [], W = 0, H = 0, dpr = 1, mx = -999, my = -999, running = false, visible = true, raf = 0;
+    function resize() {
+      var r = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(16, Math.min(44, Math.round(W / 34)));
+      P = [];
+      for (var i = 0; i < n; i++) {
+        P.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+          t: words[i % words.length], s: 11 + Math.random() * 8,
+          a: .09 + Math.random() * .16, hot: Math.random() < .16, ox: 0, oy: 0
+        });
+      }
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i];
+        if (!reduce) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -80) p.x = W + 40; if (p.x > W + 80) p.x = -40;
+          if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+          var dx = p.x + p.ox - mx, dy = p.y + p.oy - my, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < 150 && d > 0.1) { var f = (150 - d) / 150; p.ox += (dx / d) * f * 3.2; p.oy += (dy / d) * f * 3.2; }
+          p.ox *= .93; p.oy *= .93;
+        }
+        var near = Math.hypot(p.x + p.ox - mx, p.y + p.oy - my) < 150;
+        ctx.globalAlpha = near ? Math.min(.42, p.a + .2) : p.a;
+        ctx.fillStyle = (p.hot || near) ? '#ff5b2e' : '#f0eee9';
+        ctx.font = '500 ' + p.s + 'px "IBM Plex Mono", monospace';
+        ctx.fillText(p.t, p.x + p.ox, p.y + p.oy);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop() { if (!running) return; draw(); raf = requestAnimationFrame(loop); }
+    function start() { if (reduce || running || !visible || document.hidden) return; running = true; loop(); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    hero.addEventListener('pointerleave', function () { mx = my = -999; });
+    var lastW = 0;
+    function onResize() {
+      var r = hero.getBoundingClientRect();
+      if (Math.abs(r.width - lastW) > 1) { lastW = r.width; resize(); }
+      else { H = r.height; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); P.forEach(function (p) { if (p.y > H) p.y = Math.random() * H; }); }
+      draw();
+    }
+    if ('ResizeObserver' in window) { new ResizeObserver(onResize).observe(hero); } else { window.addEventListener('resize', onResize); }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; visible ? start() : stop(); }).observe(hero);
+    }
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { draw(); }); }
+    lastW = hero.getBoundingClientRect().width; resize(); draw(); start();
+  })();
+
+  /* ── Translator ── */
+  (function () {
+    var D = [
+      { say: 'The report is too slow.', ask: 'Slow compared to what, and for whom? How long is too long?', as: 'team lead,', want: 'the weekly progress report to open in under five seconds,', so: 'I can check where we stand before Monday\'s meeting.', ac: ['Given twelve months of data, when I open the report, then it loads in five seconds or less.', 'The same filters still work after the change.'] },
+      { say: 'We need to approve requests faster.', ask: 'Who approves today, and where does a request wait the longest?', as: 'approver,', want: 'to approve or reject a pending request from my notification,', so: 'requests don\'t sit waiting until I open the full system.', ac: ['Given a pending request, when I choose Approve or Reject, then the status changes and the requester is told.', 'A rejection needs a short reason.'] },
+      { say: 'Can we export it to Excel?', ask: 'What do you do with the file once you have it?', as: 'finance officer,', want: 'to export the list to Excel with the filters I applied,', so: 'I can check the numbers offline.', ac: ['The file has the same rows I see on screen.', 'The column names match the screen.'] },
+      { say: 'People keep forgetting their passwords.', ask: 'How often does it happen, and what do people do while they wait for help?', as: 'user,', want: 'to reset my own password by email,', so: 'I can get back in without waiting for support.', ac: ['Given a registered email, when I ask for a reset, then I get a link that works once.', 'The link expires after 30 minutes.'] },
+      { say: 'What are guests complaining about?', ask: 'Which guests and which months? Is a complaint any bad review, or only certain topics?', as: 'hotel manager,', want: 'to see the most common complaint topics for each month,', so: 'I know what to fix first.', ac: ['Each comment is counted under one main topic.', 'The monthly totals match the number of comments cleaned.'] }
+    ];
+    var chips = $$('#trChips .chip'), cur = 0, auto = null, touched = false, seq = 0, paused = false;
+    var say = $('trSay'), ask = $('trAsk'), as = $('trAs'), want = $('trWant'), so = $('trSo'), ac = $('trAc'), srStatus = $('trStatus'), box = $('translator');
+    var fields = [ask, as, want, so];
+    function show(i, announce) {
+      cur = i; var d = D[i], my = ++seq;
+      chips.forEach(function (c, k) { c.setAttribute('aria-pressed', String(k === i)); });
+      fields.forEach(function (f) { cancelType(f); f.textContent = ''; });
+      ac.innerHTML = ''; srStatus.textContent = '';
+      say.textContent = d.say;
+      function go(el, text, sp) { return function (ok) { if (ok === false || my !== seq) return false; return typeInto(el, text, sp); }; }
+      typeInto(ask, d.ask, 14).then(go(as, d.as, 14)).then(go(want, d.want, 12)).then(go(so, d.so, 12)).then(function (ok) {
+        if (ok === false || my !== seq) return;
+        d.ac.forEach(function (t, k) {
+          var li = document.createElement('li'); li.textContent = t; ac.appendChild(li);
+          setTimeout(function () { if (my === seq) li.classList.add('in'); }, 40 + k * 220);
+        });
+        if (announce) srStatus.textContent = 'Customer says: ' + d.say + ' First I ask: ' + d.ask + ' User story: As a ' + d.as + ' I want ' + d.want + ' so that ' + d.so + ' Acceptance criteria: ' + d.ac.join(' ');
+      });
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () { touched = true; clearInterval(auto); show(+c.getAttribute('data-i'), true); });
+    });
+    box.addEventListener('pointerenter', function () { paused = true; });
+    box.addEventListener('pointerleave', function () { paused = false; });
+    box.addEventListener('focusin', function () { paused = true; });
+    box.addEventListener('focusout', function () { paused = false; });
+    if (!reduce) {
+      auto = setInterval(function () {
+        if (touched || paused || document.hidden) return;
+        var r = box.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        show((cur + 1) % D.length);
+      }, 9000);
+    }
+  })();
+
+  /* ── Process diagram ── */
+  (function () {
+    var S = {
+      1: { t: 'Gather requirements', p: 'Ask the customer why, until the real problem is clear.', o: 'Requirements and open questions', k: 'Customer meetings, Jira' },
+      2: { t: 'Model the process', p: 'Draw the flow in BPMN so everyone looks at the same picture.', o: 'A BPMN diagram', k: 'BPMN tools' },
+      3: { t: 'Write specs and stories', p: 'Write the specs and user stories, with acceptance criteria for QA.', o: 'Specs and user stories', k: 'Jira' },
+      4: { t: 'Clear enough to build?', p: 'Can dev and QA build from it without guessing? If not, it goes back to the customer. Try both paths.', o: 'A yes, or new questions', k: 'Team review' },
+      5: { t: 'Run the sprint', p: 'Help the team run its sprint and keep the work moving.', o: 'A clear Jira board', k: 'Agile, Jira' }
+    };
+    var pills = $$('#steps .chip'), nodes = $$('#diagram .node'), panel = $('stepPanel'), running = false;
+    function select(n, anim) {
+      var s = S[n];
+      pills.forEach(function (c) { c.setAttribute('aria-pressed', String(+c.getAttribute('data-step') === n)); });
+      nodes.forEach(function (g) { g.classList.toggle('on', +g.getAttribute('data-step') === n); });
+      $('spNum').textContent = 'Step ' + n + ' of 5';
+      $('spTitle').textContent = s.t; $('spText').textContent = s.p; $('spOut').textContent = s.o; $('spTools').textContent = s.k;
+      if (anim && !reduce) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+    }
+    pills.forEach(function (c) { c.addEventListener('click', function () { if (!running) select(+c.getAttribute('data-step'), true); }); });
+    nodes.forEach(function (g) {
+      var n = +g.getAttribute('data-step');
+      g.addEventListener('click', function () { if (!running) select(n, true); });
+      g.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && !running) { e.preventDefault(); select(n, true); } });
+    });
+
+    var token = $('token'), note = $('runNote'), btns = $$('[data-run]'), diagram = $('diagram');
+    var arrive = { pa: 1, pb: 2, pc: 3, pd: 4, pNo: 1, pYes: 5, pEnd: 0 };
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function seg(id) {
+      return new Promise(function (resolve) {
+        if (!diagram.offsetParent || reduce) return resolve();
+        var path = $(id), len = path.getTotalLength(), ms = Math.max(450, len / 0.34), t0 = null;
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / ms), pt = path.getPointAtLength(len * k);
+          token.setAttribute('cx', pt.x); token.setAttribute('cy', pt.y);
+          k < 1 ? requestAnimationFrame(step) : resolve();
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    function run(kind) {
+      if (running) return; running = true; btns.forEach(function (b) { b.disabled = true; });
+      var order = kind === 'clear' ? ['pa', 'pb', 'pc', 'pd', 'pYes', 'pEnd'] : ['pa', 'pb', 'pc', 'pd', 'pNo', 'pb', 'pc', 'pd', 'pYes', 'pEnd'];
+      note.textContent = '';
+      token.setAttribute('cx', 16); token.setAttribute('cy', 76);
+      var chain = Promise.resolve();
+      order.forEach(function (id, i) {
+        chain = chain.then(function () {
+          if (id === 'pNo') note.textContent = 'Not clear yet. Back to the customer.';
+          if (id === 'pYes') note.textContent = kind === 'clear' ? 'Clear. Ready to build.' : 'Clear now. Ready to build.';
+          if (id === 'pb' && i > 1) { token.setAttribute('cx', 272); token.setAttribute('cy', 76); }
+          return seg(id).then(function () {
+            if (arrive[id]) { select(arrive[id], false); return wait(id === 'pd' || id === 'pNo' ? 900 : 700); }
+          });
+        });
+      });
+      chain.then(function () {
+        running = false; btns.forEach(function (b) { b.disabled = false; });
+        setTimeout(function () { if (!running) { token.setAttribute('cx', 16); token.setAttribute('cy', 76); } }, 1800);
+      });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { run(b.getAttribute('data-run')); }); });
+  })();
+
+  /* ── Ask me ── */
+  (function () {
+    var Q = [
+      ['What did you do at AvePoint?', 'I was a Business Analyst Trainee from August to November 2026. I gathered requirements, drew processes in BPMN, wrote specs and user stories, and hosted Agile sessions in Jira.'],
+      ['Who were the customers?', 'Mostly public-sector clients in Singapore. Names and figures are under NDA.'],
+      ['Do you write code?', 'Yes, but as an analyst. I use Python and SQL, and I built Project Planner in JavaScript and Node.js.'],
+      ['Why data and BA together?', 'I started with data, so I like to check a request against what the data says.'],
+      ['What are you looking for?', 'A junior business analyst or data analyst role in Ho Chi Minh City.']
+    ];
+    var chips = $$('#askChips .chip'), thread = $('thread'), srStatus = $('askStatus'), n = 0;
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var i = +c.getAttribute('data-q'), my = ++n;
+        chips.forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); });
+        thread.innerHTML = '';
+        var q = document.createElement('div'); q.className = 'bubble q'; q.textContent = Q[i][0];
+        var a = document.createElement('div'); a.className = 'bubble a';
+        thread.appendChild(q); thread.appendChild(a);
+        srStatus.textContent = '';
+        typeInto(a, Q[i][1], 10).then(function (ok) { if (ok !== false && my === n) srStatus.textContent = Q[i][0] + ' ' + Q[i][1]; });
+      });
+    });
+  })();
+
+  /* ── Highlight numbers count up ── */
+  (function () {
+    var nums = $$('[data-to]');
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var io2 = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return; io2.unobserve(e.target);
+        var el = e.target, to = parseFloat(el.getAttribute('data-to')), suf = el.getAttribute('data-suffix') || '', t0 = null;
+        (function tick(t) {
+          if (t0 === null) t0 = t;
+          var k = Math.min(1, (t - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          el.textContent = v.toLocaleString('en-US') + (k === 1 ? suf : '');
+          if (k < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (el) { io2.observe(el); });
+  })();
+
+  /* ── Mini planner ── */
+  (function () {
+    var TOTAL = 28, T = [
+      { id: 'req', n: 'Requirements', d: 4, dep: [] },
+      { id: 'bpmn', n: 'BPMN model', d: 3, dep: ['req'] },
+      { id: 'spec', n: 'Write specs', d: 4, dep: ['bpmn'] },
+      { id: 'plan', n: 'Test plan', d: 3, dep: ['bpmn'] },
+      { id: 'sprint', n: 'Sprint', d: 6, dep: ['spec', 'plan'] },
+      { id: 'uat', n: 'UAT', d: 3, dep: ['sprint'] }
+    ];
+    var byId = {}, lag = {}, base = {}, body = $('gBody'), out = $('gOut'), rows = {};
+    T.forEach(function (t) { byId[t.id] = t; lag[t.id] = 0; });
+    function compute() {
+      var end = 0;
+      T.forEach(function (t) {
+        var b = 0; t.dep.forEach(function (d) { b = Math.max(b, byId[d].end); });
+        base[t.id] = b; t.start = b + lag[t.id]; t.end = t.start + t.d; end = Math.max(end, t.end);
+      });
+      return end;
+    }
+    var baseEnd = compute();
+    T.forEach(function (t) { t.s0 = t.start; });
+    T.forEach(function (t) {
+      var row = document.createElement('div'); row.className = 'g-row';
+      var name = document.createElement('span'); name.className = 'g-name'; name.textContent = t.n;
+      var track = document.createElement('div'); track.className = 'g-track';
+      var bar = document.createElement('div'); bar.className = 'g-bar'; bar.tabIndex = 0; bar.setAttribute('role', 'slider'); bar.setAttribute('aria-valuemin', '0');
+      track.appendChild(bar); row.appendChild(name); row.appendChild(track); body.appendChild(row);
+      rows[t.id] = { bar: bar, track: track };
+
+      var drag = null;
+      bar.addEventListener('pointerdown', function (e) {
+        var w = track.getBoundingClientRect().width;
+        drag = { x: e.clientX, lag: lag[t.id], day: w / TOTAL };
+        bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); e.preventDefault();
+      });
+      bar.addEventListener('pointermove', function (e) {
+        if (!drag) return;
+        setLag(t.id, drag.lag + Math.round((e.clientX - drag.x) / drag.day));
+      });
+      function end(e) { if (!drag) return; drag = null; bar.classList.remove('drag'); }
+      bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+      bar.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); setLag(t.id, lag[t.id] + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setLag(t.id, lag[t.id] - 1); }
+      });
+    });
+    function setLag(id, v) {
+      v = Math.max(0, v); var prev = lag[id]; if (v === prev) return;
+      lag[id] = v;
+      while (compute() > TOTAL && lag[id] > prev) { lag[id]--; }
+      if (lag[id] === prev) { compute(); return; }
+      render();
+    }
+    function render() {
+      var end = 0;
+      T.forEach(function (t) {
+        end = Math.max(end, t.end);
+        var r = rows[t.id].bar;
+        r.style.left = (t.start / TOTAL * 100) + '%';
+        r.style.width = 'calc(' + (t.d / TOTAL * 100) + '% - 2px)';
+        r.textContent = t.d + 'd';
+        r.classList.toggle('pushed', t.start !== t.s0);
+        r.setAttribute('aria-label', t.n + ', ' + t.d + ' days. Left and right arrow keys delay it.');
+        r.setAttribute('aria-valuenow', String(lag[t.id])); r.setAttribute('aria-valuemax', String(TOTAL));
+        r.setAttribute('aria-valuetext', 'Starts on day ' + (t.start + 1) + ', ' + lag[t.id] + (lag[t.id] === 1 ? ' day' : ' days') + ' of delay');
+      });
+      var late = end - baseEnd;
+      out.textContent = 'Go-live: day ' + end + (late > 0 ? ' (' + late + (late === 1 ? ' day' : ' days') + ' later)' : '');
+      $('gStatus').textContent = out.textContent;
+    }
+    $('gReset').addEventListener('click', function () { T.forEach(function (t) { lag[t.id] = 0; }); compute(); render(); });
+    render();
+  })();
+
+  /* ── Copy email ── */
+  (function () {
+    var btn = $('copyMail'), toast = $('toast'), tm;
+    function say(m) { toast.textContent = m; toast.classList.add('show'); clearTimeout(tm); tm = setTimeout(function () { toast.classList.remove('show'); }, 2200); }
+    btn.addEventListener('click', function () {
+      var mail = 'ngoquangnhiem1712@gmail.com';
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        say(ok ? 'Email copied' : mail);
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(function () { say('Email copied'); }, fallback);
+      } else { fallback(); }
+    });
+  })();
+})();
+</script>
+</body>
+</html>
